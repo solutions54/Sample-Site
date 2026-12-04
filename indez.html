@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAVEN CURATED — Client Sample Storefront &amp; WhatsApp Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design tokens & editorial palette */
+    :root {
+      --bg-stone: #F6F4EF;
+      --bg-warm: #EDE9E0;
+      --ink: #141413;
+      --ink-muted: #5C5952;
+      --espresso: #1B1917;
+      --brass: #A68246;
+      --brass-light: #C8A76E;
+      --sage: #3D5245;
+      --sage-soft: #E5ECE7;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DA851;
+      --card-bg: #FFFFFF;
+      --border: rgba(20, 20, 19, 0.10);
+      --border-strong: rgba(20, 20, 19, 0.22);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-soft: 0 18px 45px -18px rgba(20, 20, 19, 0.12);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-stone);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0.7; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes highlightRing {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.75); }
+      100% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    }
+
+    .form-pulse {
+      animation: highlightRing 0.85s var(--ease-smooth);
+    }
+
+    /* Top notice & sticky navigation */
+    .top-notice {
+      background: var(--espresso);
+      color: #F6F4EF;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 14px;
+    }
+    .top-notice span {
+      color: var(--brass-light);
+      font-weight: 600;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 239, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--espresso);
+      color: var(--brass-light);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 0.95rem;
+      letter-spacing: 0.11em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .brand-text small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn:active {
+      transform: scale(0.96);
+    }
+    .btn-primary {
+      background: var(--espresso);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: #2E2B27;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: rgba(20, 20, 19, 0.05);
+      border-color: var(--ink);
+    }
+    .btn-brass {
+      background: var(--brass);
+      color: #FFFFFF;
+    }
+    .btn-brass:hover {
+      background: #927038;
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #0E2316;
+      font-weight: 700;
+    }
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      color: #FFFFFF;
+    }
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 0.82rem;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Example showcase placeholders */
+    .example-frame {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(166, 130, 70, 0.18), transparent 55%),
+        linear-gradient(135deg, #EAE5DA 0%, #DFD8CA 100%);
+      border: 1px solid rgba(20, 20, 19, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .example-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(20, 20, 19, 0.14);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .example-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .example-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 46px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--brass);
+      font-weight: 500;
+    }
+    .hero p.lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .trust-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .trust-item span {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-visual-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-frame {
+      height: 350px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-info-card {
+      background: var(--espresso);
+      color: #F6F4EF;
+      padding: 16px 20px;
+      border-radius: 18px;
+    }
+    .hero-info-card small {
+      display: block;
+      color: var(--whatsapp);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero-info-card p {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: rgba(246, 244, 239, 0.92);
+    }
+
+    /* Sections & Catalog */
+    section {
+      padding: 64px 0;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .section-head h2 {
+      font-size: clamp(2.05rem, 3.6vw, 3rem);
+      font-weight: 600;
+    }
+    .section-head p {
+      max-width: 460px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--espresso);
+      color: #FFFFFF;
+      border-color: var(--espresso);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      animation: popIn 0.3s var(--ease-spring) both;
+    }
+    .item-card.hidden {
+      display: none;
+    }
+    .item-media {
+      height: 190px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+    }
+    .item-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .condition-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      color: var(--ink);
+    }
+    .condition-tag.new {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+    .item-cat {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .item-body h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .item-body p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .price-box small {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .price-box strong {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Impact band */
+    .impact-band {
+      background: var(--espresso);
+      color: #F6F4EF;
+      border-radius: 26px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .impact-band h2 {
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+    .impact-band p {
+      color: rgba(246, 244, 239, 0.8);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .impact-stat-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .impact-stat-card strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--brass-light);
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+    .impact-stat-card span {
+      font-size: 0.8rem;
+      color: rgba(246, 244, 239, 0.78);
+    }
+
+    /* Booking & live ticket */
+    .booking-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .booking-panel, .summary-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .selected-item-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 14px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      background: var(--sage-soft);
+      border: 1px solid rgba(61, 82, 69, 0.25);
+      font-size: 0.84rem;
+    }
+    .selected-item-banner span {
+      color: var(--sage);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+    }
+    .selected-item-banner strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .form-step {
+      margin-bottom: 24px;
+    }
+    .form-step:last-child {
+      margin-bottom: 0;
+    }
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .mode-card {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 13px 12px;
+      text-align: left;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mode-card:hover {
+      border-color: var(--ink);
+    }
+    .mode-card.selected {
+      border-color: var(--espresso);
+      background: #F1EDE4;
+      box-shadow: inset 0 0 0 1px var(--espresso);
+    }
+    .mode-card strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .mode-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    select, input[type="date"], input[type="text"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--espresso);
+      box-shadow: 0 0 0 3px rgba(27, 25, 23, 0.12);
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .slot-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--espresso);
+    }
+    .slot-btn.selected {
+      background: var(--espresso);
+      color: #FFFFFF;
+      border-color: var(--espresso);
+    }
+    .slot-btn:disabled {
+      background: #F1EFEA;
+      color: #A39F96;
+      border-color: transparent;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+    .form-feedback.error {
+      display: block;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+    .form-feedback.info {
+      display: block;
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+    .fallback-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .summary-panel {
+      position: sticky;
+      top: 86px;
+      background: var(--espresso);
+      color: #F6F4EF;
+    }
+    .summary-panel h3 {
+      font-size: 1.75rem;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .summary-panel > p {
+      font-size: 0.83rem;
+      color: rgba(246, 244, 239, 0.72);
+      margin-bottom: 18px;
+    }
+    .summary-list {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 15px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+    .summary-row span {
+      color: rgba(246, 244, 239, 0.68);
+      flex-shrink: 0;
+    }
+    .summary-row strong {
+      color: #FFFFFF;
+      text-align: right;
+    }
+    .wa-preview-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .wa-preview-box small {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--whatsapp);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .wa-preview-text {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: rgba(246, 244, 239, 0.88);
+      white-space: pre-line;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-word;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+    .summary-total span {
+      font-size: 0.85rem;
+      color: rgba(246, 244, 239, 0.78);
+    }
+    .summary-total strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--brass-light);
+    }
+    .summary-note {
+      font-size: 0.74rem;
+      color: rgba(246, 244, 239, 0.68);
+      margin-top: 11px;
+      text-align: center;
+    }
+
+    /* Reviews & Footer */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+    .stars {
+      color: var(--brass);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .review-card p {
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .reviewer strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+    .reviewer span {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      background: var(--espresso);
+      color: rgba(246, 244, 239, 0.75);
+      padding: 48px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    footer h4 {
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    footer p, footer li {
+      font-size: 0.85rem;
+      list-style: none;
+      margin-bottom: 8px;
+    }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: rgba(246, 244, 239, 0.58);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .impact-band, .booking-layout {
+        grid-template-columns: 1fr;
+      }
+      .catalog-grid, .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-frame {
+        height: 280px;
+      }
+      .summary-panel {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+      .nav-inner {
+        padding: 11px 14px;
+        gap: 8px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        font-size: 1.05rem;
+      }
+      .brand-text strong {
+        font-size: 0.8rem;
+        letter-spacing: 0.07em;
+      }
+      .brand-text small {
+        font-size: 0.6rem;
+      }
+      .btn-sm {
+        padding: 9px 13px;
+        font-size: 0.76rem;
+      }
+      .hero {
+        padding: 32px 0 48px;
+      }
+      .hero-frame {
+        height: 220px;
+      }
+      section {
+        padding: 46px 0;
+      }
+      .booking-panel, .summary-panel {
+        padding: 18px 15px;
+        border-radius: 18px;
+      }
+      .catalog-grid, .reviews-grid, .mode-grid, .field-row, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .slots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .impact-band {
+        padding: 26px 18px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-notice">
+    Client Sample Showcase • <span>Example Storefront &amp; WhatsApp Booking Flow</span>
+  </div>
+
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand" data-scroll-target="top">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">
+          <strong>HAVEN CURATED</strong>
+          <small>Example Home &amp; Lifestyle Gallery</small>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#catalog" data-scroll-target="catalog">Curated Pieces</a>
+        <a href="#impact" data-scroll-target="impact">Our Mission</a>
+        <a href="#book-now" data-scroll-target="book-now">Book via WhatsApp</a>
+        <a href="#reviews" data-scroll-target="reviews">Buyer Reviews</a>
+      </nav>
+
+      <button type="button" class="btn btn-primary btn-sm book-trigger-btn" id="headerBookBtn">Book Now</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Verified Example Storefront • Kuala Lumpur</div>
+          <h1>Curated home &amp; lifestyle pieces, <em>reserved</em> in one tap.</h1>
+          <p class="lead">
+            Explore hand-selected preloved and brand-new furniture, framed wall art, and workspace essentials. Pick your slot and send a pre-filled reservation directly to WhatsApp—no back-and-forth typing.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary book-trigger-btn" id="heroBookBtn">Book Now &rarr;</button>
+            <button type="button" class="btn btn-outline" id="heroCatalogBtn" data-scroll-target="catalog">Browse Example Catalog</button>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>5.0 &#9733;</strong>
+              <span>Example Verified Rating</span>
+            </div>
+            <div class="trust-item">
+              <strong>1-Tap</strong>
+              <span>Auto-Filled WhatsApp Ticket</span>
+            </div>
+            <div class="trust-item">
+              <strong>5%</strong>
+              <span>Example Education Giveback</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="example-frame hero-frame">
+            <div>
+              <span class="example-pill">Example Image Slot 01</span>
+              <div class="example-caption">[ EXAMPLE HERO LIVING SHOWCASE ]</div>
+              <p class="example-sub">Replace with your featured showroom or signature piece photo</p>
+            </div>
+          </div>
+          <div class="hero-info-card">
+            <small>Direct WhatsApp Checkout</small>
+            <p>Fill your details once—WhatsApp opens with your full booking summary pasted and ready to send.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Curated Collection</span>
+          <h2>Ready-to-Reserve Pieces</h2>
+        </div>
+        <p>Select any example piece below to load it into the scheduler and generate an instant WhatsApp reservation message.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Catalog Category Filter">
+        <button type="button" class="filter-btn active" data-filter="all">All Pieces</button>
+        <button type="button" class="filter-btn" data-filter="furniture">Furniture &amp; Storage</button>
+        <button type="button" class="filter-btn" data-filter="art">Wall Art &amp; Decor</button>
+        <button type="button" class="filter-btn" data-filter="workspace">Workspace &amp; Home</button>
+      </div>
+
+      <div class="catalog-grid">
+        <article class="item-card" data-category="furniture">
+          <div class="example-frame item-media">
+            <div>
+              <span class="example-pill">Example Photo</span>
+              <div class="example-caption">[ EXAMPLE TIMBER CHEST ]</div>
+              <p class="example-sub">4-Drawer Solid Wood Storage</p>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-meta">
+              <span class="condition-tag">Lightly Used</span>
+              <span class="item-cat">Furniture &amp; Storage</span>
+            </div>
+            <h3>Example Heritage Timber 4-Drawer Chest</h3>
+            <p>Warm natural wood grain finish with smooth-gliding drawers, ideal for bedrooms or hallway storage.</p>
+            <div class="item-footer">
+              <div class="price-box">
+                <small>Example Price</small>
+                <strong>RM 280</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm book-item-btn" data-item="Example Heritage Timber 4-Drawer Chest" data-price="280">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="art">
+          <div class="example-frame item-media">
+            <div>
+              <span class="example-pill">Example Photo</span>
+              <div class="example-caption">[ EXAMPLE FRAMED OIL ART ]</div>
+              <p class="example-sub">Gallery-Framed Landscape Canvas</p>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-meta">
+              <span class="condition-tag new">Like New</span>
+              <span class="item-cat">Wall Art &amp; Decor</span>
+            </div>
+            <h3>Example Gallery Framed Scenic Canvas</h3>
+            <p>Large statement landscape piece in a clean white architectural frame, ready to mount.</p>
+            <div class="item-footer">
+              <div class="price-box">
+                <small>Example Price</small>
+                <strong>RM 120</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm book-item-btn" data-item="Example Gallery Framed Scenic Canvas" data-price="120">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="furniture">
+          <div class="example-frame item-media">
+            <div>
+              <span class="example-pill">Example Photo</span>
+              <div class="example-caption">[ EXAMPLE MODULAR SHELF ]</div>
+              <p class="example-sub">Minimalist Matte Wall Shelving</p>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-meta">
+              <span class="condition-tag">Lightly Used</span>
+              <span class="item-cat">Furniture &amp; Storage</span>
+            </div>
+            <h3>Example Minimalist Matte Grey Shelving Unit</h3>
+            <p>Clean double-tier organizer designed for compact apartments, studios, or home libraries.</p>
+            <div class="item-footer">
+              <div class="price-box">
+                <small>Example Price</small>
+                <strong>RM 95</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm book-item-btn" data-item="Example Minimalist Matte Grey Shelving Unit" data-price="95">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="workspace">
+          <div class="example-frame item-media">
+            <div>
+              <span class="example-pill">Example Photo</span>
+              <div class="example-caption">[ EXAMPLE STUDIO PINBOARD ]</div>
+              <p class="example-sub">Aluminium-Framed Notice Board</p>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-meta">
+              <span class="condition-tag new">Brand New</span>
+              <span class="item-cat">Workspace &amp; Home</span>
+            </div>
+            <h3>Example Studio Acoustic Notice Board</h3>
+            <p>Crisp framed presentation board for home offices, creative studios, and study rooms.</p>
+            <div class="item-footer">
+              <div class="price-box">
+                <small>Example Price</small>
+                <strong>RM 90</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm book-item-btn" data-item="Example Studio Acoustic Notice Board" data-price="90">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="art">
+          <div class="example-frame item-media">
+            <div>
+              <span class="example-pill">Example Photo</span>
+              <div class="example-caption">[ EXAMPLE COASTAL PRINT ]</div>
+              <p class="example-sub">Panoramic Wall Print Edition</p>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-meta">
+              <span class="condition-tag new">Like New</span>
+              <span class="item-cat">Wall Art &amp; Decor</span>
+            </div>
+            <h3>Example Panoramic Coastal Horizon Print</h3>
+            <p>High-contrast coastal scenery print that adds depth and calm to living or dining walls.</p>
+            <div class="item-footer">
+              <div class="price-box">
+                <small>Example Price</small>
+                <strong>RM 65</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm book-item-btn" data-item="Example Panoramic Coastal Horizon Print" data-price="65">Book Now</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="workspace">
+          <div class="example-frame item-media">
+            <div>
+              <span class="example-pill">Example Photo</span>
+              <div class="example-caption">[ EXAMPLE BUNDLE CONSULT ]</div>
+              <p class="example-sub">Multi-Item Room Styling Session</p>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-meta">
+              <span class="condition-tag new">Showroom Slot</span>
+              <span class="item-cat">Workspace &amp; Home</span>
+            </div>
+            <h3>Example Private Showroom Viewing &amp; Bundle</h3>
+            <p>Book a 30-minute private walkthrough to inspect multiple home pieces in person before deciding.</p>
+            <div class="item-footer">
+              <div class="price-box">
+                <small>Booking Deposit</small>
+                <strong>RM 0 (Free)</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm book-item-btn" data-item="Example Private Showroom Viewing &amp; Bundle" data-price="0">Book Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact" style="padding-top: 12px;">
+    <div class="container">
+      <div class="impact-band">
+        <div>
+          <span class="section-kicker" style="color: var(--brass-light);">Purpose-Driven Commerce</span>
+          <h2>Every preloved piece gives back to learning.</h2>
+          <p>
+            Example Brand Story: Giving quality furniture and home decor a second life reduces waste while funding digital learning access. A portion of every completed order goes directly toward supporting free online education initiatives for children.
+          </p>
+          <button type="button" class="btn btn-brass book-trigger-btn" id="impactBookBtn">Reserve a Piece With Purpose</button>
+        </div>
+        <div class="impact-stats">
+          <div class="impact-stat-card">
+            <strong>5%</strong>
+            <span>Example contribution from every completed order</span>
+          </div>
+          <div class="impact-stat-card">
+            <strong>Zero</strong>
+            <span>Hidden booking or viewing appointment fees</span>
+          </div>
+          <div class="impact-stat-card">
+            <strong>1-Tap</strong>
+            <span>Pre-filled WhatsApp order ticket</span>
+          </div>
+          <div class="impact-stat-card">
+            <strong>100%</strong>
+            <span>Verified condition check before handoff</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book-now" class="booking-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Instant WhatsApp Reservation</span>
+          <h2>Book Your Slot Now</h2>
+        </div>
+        <p>Fill out your preferred slot below. Clicking <strong>Book &amp; Open WhatsApp</strong> automatically prepares all your details into WhatsApp so all you do is tap Send.</p>
+      </div>
+
+      <div class="booking-layout">
+        <form id="bookingForm" class="booking-panel" novalidate>
+          <div class="selected-item-banner" id="selectedItemBanner">
+            <span>Selected Piece:</span>
+            <strong id="bannerItemTitle">Example Heritage Timber 4-Drawer Chest (RM 280)</strong>
+          </div>
+
+          <div class="form-step">
+            <div class="step-label"><span class="step-num">1</span> Choose Appointment Type</div>
+            <div class="mode-grid" id="modeGrid">
+              <button type="button" class="mode-card selected" data-mode="Self-Pickup & Inspection" aria-pressed="true">
+                <strong>Self-Pickup</strong>
+                <span>Inspect &amp; collect at showroom</span>
+              </button>
+              <button type="button" class="mode-card" data-mode="Private Showroom Viewing" aria-pressed="false">
+                <strong>Showroom Viewing</strong>
+                <span>30-min in-person walkthrough</span>
+              </button>
+              <button type="button" class="mode-card" data-mode="Courier / Lalamove Dispatch" aria-pressed="false">
+                <strong>Courier Dispatch</strong>
+                <span>Scheduled rider handoff</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <div class="step-label"><span class="step-num">2</span> Select Piece &amp; Preferred Date</div>
+            <div class="field-row">
+              <div class="input-group">
+                <label for="itemSelect">Example Item / Service</label>
+                <select id="itemSelect">
+                  <option value="Example Heritage Timber 4-Drawer Chest" data-price="280">Example Heritage Timber 4-Drawer Chest — RM 280</option>
+                  <option value="Example Gallery Framed Scenic Canvas" data-price="120">Example Gallery Framed Scenic Canvas — RM 120</option>
+                  <option value="Example Minimalist Matte Grey Shelving Unit" data-price="95">Example Minimalist Matte Grey Shelving Unit — RM 95</option>
+                  <option value="Example Studio Acoustic Notice Board" data-price="90">Example Studio Acoustic Notice Board — RM 90</option>
+                  <option value="Example Panoramic Coastal Horizon Print" data-price="65">Example Panoramic Coastal Horizon Print — RM 65</option>
+                  <option value="Example Private Showroom Viewing & Bundle" data-price="0">Example Private Showroom Viewing &amp; Bundle — Free</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="dateInput">Preferred Date</label>
+                <input type="date" id="dateInput" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <div class="step-label"><span class="step-num">3</span> Pick an Available Time Slot</div>
+            <div class="slots-grid" id="slotsGrid">
+              <button type="button" class="slot-btn selected" data-slot="10:30 AM" aria-pressed="true">10:30 AM</button>
+              <button type="button" class="slot-btn" data-slot="12:00 PM" aria-pressed="false">12:00 PM</button>
+              <button type="button" class="slot-btn" disabled aria-disabled="true" data-slot="02:00 PM">02:00 PM (Full)</button>
+              <button type="button" class="slot-btn" data-slot="03:30 PM" aria-pressed="false">03:30 PM</button>
+              <button type="button" class="slot-btn" data-slot="05:00 PM" aria-pressed="false">05:00 PM</button>
+              <button type="button" class="slot-btn" data-slot="07:30 PM" aria-pressed="false">07:30 PM</button>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <div class="step-label"><span class="step-num">4</span> Your Contact Details</div>
+            <div class="field-row" style="margin-bottom: 14px;">
+              <div class="input-group">
+                <label for="clientName">Full Name</label>
+                <input type="text" id="clientName" placeholder="e.g. Daniel Tan" required />
+              </div>
+              <div class="input-group">
+                <label for="clientPhone">Your Phone / WhatsApp</label>
+                <input type="tel" id="clientPhone" placeholder="e.g. 012-345 6789" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="clientNotes">Optional Notes (Vehicle size, delivery area, or questions)</label>
+              <textarea id="clientNotes" rows="2" placeholder="e.g. Coming by SUV for pickup, or requesting extra measurements..."></textarea>
+            </div>
+          </div>
+
+          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="summary-panel">
+          <h3>WhatsApp Booking Ticket</h3>
+          <p>Live message preview below will be sent into your WhatsApp chatbox.</p>
+
+          <div class="summary-list">
+            <div class="summary-row">
+              <span>Appointment</span>
+              <strong id="sumMode">Self-Pickup &amp; Inspection</strong>
+            </div>
+            <div class="summary-row">
+              <span>Selected Piece</span>
+              <strong id="sumItem">Example Heritage Timber 4-Drawer Chest</strong>
+            </div>
+            <div class="summary-row">
+              <span>Date &amp; Time</span>
+              <strong id="sumDateTime">Tomorrow • 10:30 AM</strong>
+            </div>
+            <div class="summary-row">
+              <span>Seller WhatsApp</span>
+              <strong>+60 12-345 6789 (Example)</strong>
+            </div>
+          </div>
+
+          <div class="wa-preview-box">
+            <small>Auto-Pasted WhatsApp Message Preview</small>
+            <div class="wa-preview-text" id="waPreviewText"></div>
+          </div>
+
+          <div class="summary-total">
+            <span>Estimated Item Total</span>
+            <strong id="sumPrice">RM 280</strong>
+          </div>
+
+          <button type="button" id="submitWhatsAppBtn" class="btn btn-whatsapp" style="width: 100%; padding: 15px;">
+            Book &amp; Open WhatsApp &rarr;
+          </button>
+          <p class="summary-note">Opens WhatsApp with your details already typed—just hit Send.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Verified Buyer Experience</span>
+          <h2>Trusted by Home &amp; Studio Buyers</h2>
+        </div>
+        <p>Example testimonials showing how social proof builds instant buyer confidence on your custom storefront.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Clicked Book Now, picked 3:30 PM, and my entire order summary popped straight into WhatsApp ready to send. Super smooth experience."</p>
+          <div class="reviewer">
+            <strong>Example Buyer A.</strong>
+            <span>Bangsar, Kuala Lumpur</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Love how fast the WhatsApp booking works. Locked a viewing slot for two framed landscape paintings and arranged Lalamove right after."</p>
+          <div class="reviewer">
+            <strong>Example Buyer B.</strong>
+            <span>Subang Jaya, Selangor</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Clean, honest seller with great home finds—and knowing part of the sale supports children's education makes buying secondhand even better."</p>
+          <div class="reviewer">
+            <strong>Example Buyer C.</strong>
+            <span>Damansara, Selangor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">HAVEN CURATED</div>
+          <p>Example Boutique Home &amp; Lifestyle Showcase. Built with clean HTML, CSS &amp; JavaScript with instant WhatsApp deep-link booking.</p>
+        </div>
+        <div>
+          <h4>Example Showroom</h4>
+          <ul>
+            <li>Lot 12, Example Design Hub</li>
+            <li>47300 Petaling Jaya, Selangor</li>
+            <li>Daily Viewing: 10:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quick Navigation</h4>
+          <ul>
+            <li><a href="#catalog" data-scroll-target="catalog" style="color: inherit; text-decoration: none;">Curated Catalog</a></li>
+            <li><a href="#impact" data-scroll-target="impact" style="color: inherit; text-decoration: none;">Education Giveback</a></li>
+            <li><a href="#book-now" data-scroll-target="book-now" style="color: inherit; text-decoration: none;">Book via WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Haven Curated (Example Showcase Template). All names, images &amp; phone numbers are placeholders.</span>
+        <span>Custom HTML5 / CSS3 / JS + WhatsApp Deep-Link Booking</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SELLER_WHATSAPP_NUMBER = '60123456789';
+      var selectedMode = 'Self-Pickup & Inspection';
+      var selectedSlot = '10:30 AM';
+
+      var itemSelect = null;
+      var dateInput = null;
+      var clientNameInput = null;
+      var clientPhoneInput = null;
+      var clientNotesInput = null;
+      var formFeedback = null;
+      var bookingPanel = null;
+      var bannerItemTitle = null;
+
+      var sumMode = null;
+      var sumItem = null;
+      var sumDateTime = null;
+      var sumPrice = null;
+      var waPreviewText = null;
+
+      /**
+       * Smoothly scrolls to a target element ID while accounting for the sticky header height.
+       */
+      function scrollToSection(sectionId) {
+        if (!sectionId) return;
+        var el = document.getElementById(sectionId);
+        if (!el) return;
+        var headerEl = document.getElementById('navbar');
+        var offset = headerEl ? headerEl.offsetHeight + 12 : 72;
+        var rect = el.getBoundingClientRect();
+        var currentY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        var targetY = Math.max(0, rect.top + currentY - offset);
+
+        try {
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } catch (err) {
+          window.scrollTo(0, targetY);
+        }
+      }
+
+      /**
+       * Clears any status or validation feedback banner in the booking panel.
+       */
+      function clearFeedback() {
+        if (!formFeedback) return;
+        formFeedback.className = 'form-feedback';
+        formFeedback.innerHTML = '';
+      }
+
+      /**
+       * Displays an error or info status message, optionally with a direct WhatsApp action link.
+       */
+      function showFeedback(type, message, linkUrl, linkLabel) {
+        if (!formFeedback) return;
+        formFeedback.className = 'form-feedback ' + type;
+        formFeedback.innerHTML = '';
+
+        var msgDiv = document.createElement('div');
+        msgDiv.textContent = message;
+        formFeedback.appendChild(msgDiv);
+
+        if (linkUrl && linkLabel) {
+          var actionsDiv = document.createElement('div');
+          actionsDiv.className = 'fallback-actions';
+          var linkEl = document.createElement('a');
+          linkEl.href = linkUrl;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+          linkEl.className = 'btn btn-whatsapp btn-sm';
+          linkEl.textContent = linkLabel;
+          actionsDiv.appendChild(linkEl);
+          formFeedback.appendChild(actionsDiv);
+        }
+      }
+
+      /**
+       * Formats an ISO date string (YYYY-MM-DD) into a readable local date label.
+       */
+      function formatDisplayDate(val) {
+        if (!val) return 'Select Date';
+        var parts = val.split('-');
+        if (parts.length !== 3) return val;
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(d.getTime())) return val;
+        return d.toLocaleDateString('en-MY', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      /**
+       * Builds the formatted WhatsApp reservation message with clean newline separators.
+       */
+      function buildWhatsAppMessage(refCode) {
+        var opt = itemSelect && itemSelect.selectedIndex >= 0 ? itemSelect.options[itemSelect.selectedIndex] : null;
+        var itemTitle = opt ? opt.value : 'Example Heritage Timber 4-Drawer Chest';
+        var price = opt ? Number(opt.dataset.price || 0) : 280;
+        var priceLabel = price === 0 ? 'RM 0 (Free Viewing)' : 'RM ' + price;
+        var name = (clientNameInput && clientNameInput.value.trim()) || '[Your Name]';
+        var phone = (clientPhoneInput && clientPhoneInput.value.trim()) || '[Your Phone]';
+        var notes = clientNotesInput ? clientNotesInput.value.trim() : '';
+        var dateStr = dateInput ? formatDisplayDate(dateInput.value) : 'Tomorrow';
+
+        var lines = [
+          "Hi! I'd like to confirm a booking:",
+          '',
+          '*Ref:* #HVN-' + refCode,
+          '*Type:* ' + selectedMode,
+          '*Item:* ' + itemTitle + ' (' + priceLabel + ')',
+          '*Date:* ' + dateStr,
+          '*Time:* ' + selectedSlot,
+          '*Name:* ' + name,
+          '*Contact:* ' + phone
+        ];
+        if (notes) {
+          lines.push('*Notes:* ' + notes);
+        }
+        return lines.join('\n');
+      }
+
+      /**
+       * Synchronizes the ticket summary rows, price total, item banner, and WhatsApp preview.
+       */
+      function updateSummary() {
+        var opt = itemSelect && itemSelect.selectedIndex >= 0 ? itemSelect.options[itemSelect.selectedIndex] : null;
+        var itemTitle = opt ? opt.value : 'Example Heritage Timber 4-Drawer Chest';
+        var price = opt ? Number(opt.dataset.price || 0) : 280;
+        var priceDisplay = price === 0 ? 'RM 0 (Free)' : 'RM ' + price;
+        var dateStr = dateInput ? formatDisplayDate(dateInput.value) : 'Tomorrow';
+
+        if (sumMode) sumMode.textContent = selectedMode;
+        if (sumItem) sumItem.textContent = itemTitle;
+        if (sumDateTime) sumDateTime.textContent = dateStr + ' • ' + selectedSlot;
+        if (sumPrice) sumPrice.textContent = priceDisplay;
+        if (bannerItemTitle) bannerItemTitle.textContent = itemTitle + ' (' + priceDisplay + ')';
+        if (waPreviewText) waPreviewText.textContent = buildWhatsAppMessage('4821');
+      }
+
+      /**
+       * Selects a matching item in the booking dropdown by title.
+       */
+      function selectItemByTitle(title) {
+        if (!itemSelect || !title) return;
+        for (var i = 0; i < itemSelect.options.length; i++) {
+          if (itemSelect.options[i].value === title) {
+            itemSelect.selectedIndex = i;
+            return;
+          }
+        }
+      }
+
+      /**
+       * Prepares the booking section for a selected item (or general booking), highlights & scrolls to it.
+       */
+      function goToBooking(selectedTitle) {
+        if (selectedTitle) {
+          selectItemByTitle(selectedTitle);
+        }
+        clearFeedback();
+        updateSummary();
+
+        if (bookingPanel) {
+          bookingPanel.classList.remove('form-pulse');
+          void bookingPanel.offsetWidth;
+          bookingPanel.classList.add('form-pulse');
+        }
+        scrollToSection('book-now');
+
+        if (selectedTitle) {
+          showFeedback(
+            'info',
+            'Selected "' + selectedTitle + '". Pick your date & time, enter your name & phone, then tap Book & Open WhatsApp.'
+          );
+        }
+      }
+
+      /**
+       * Filters catalog cards by category and updates active state on filter buttons.
+       */
+      function applyCategoryFilter(filterVal, clickedBtn) {
+        var activeFilter = filterVal || 'all';
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        for (var m = 0; m < filterBtns.length; m++) {
+          var isMatch = clickedBtn
+            ? (filterBtns[m] === clickedBtn)
+            : (filterBtns[m].getAttribute('data-filter') === activeFilter);
+          filterBtns[m].classList.toggle('active', isMatch);
+        }
+
+        var cards = document.querySelectorAll('.item-card');
+        for (var c = 0; c < cards.length; c++) {
+          var match = activeFilter === 'all' || cards[c].getAttribute('data-category') === activeFilter;
+          cards[c].classList.toggle('hidden', !match);
+        }
+      }
+
+      /**
+       * Updates the selected appointment mode card and refreshes the summary.
+       */
+      function applyModeSelection(modeVal, clickedCard) {
+        selectedMode = modeVal || 'Self-Pickup & Inspection';
+        var modeCards = document.querySelectorAll('.mode-card');
+        for (var p = 0; p < modeCards.length; p++) {
+          var active = clickedCard
+            ? (modeCards[p] === clickedCard)
+            : (modeCards[p].getAttribute('data-mode') === selectedMode);
+          modeCards[p].classList.toggle('selected', active);
+          modeCards[p].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        clearFeedback();
+        updateSummary();
+      }
+
+      /**
+       * Updates the selected time slot button and refreshes the summary.
+       */
+      function applySlotSelection(slotVal, clickedSlot) {
+        if (clickedSlot && clickedSlot.disabled) return;
+        selectedSlot = slotVal || '10:30 AM';
+        var slotBtns = document.querySelectorAll('.slot-btn');
+        for (var r = 0; r < slotBtns.length; r++) {
+          if (!slotBtns[r].disabled) {
+            var active = clickedSlot
+              ? (slotBtns[r] === clickedSlot)
+              : (slotBtns[r].getAttribute('data-slot') === selectedSlot);
+            slotBtns[r].classList.toggle('selected', active);
+            slotBtns[r].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+        }
+        clearFeedback();
+        updateSummary();
+      }
+
+      /**
+       * Validates required contact fields, copies the message if available, and launches WhatsApp.
+       */
+      function handleSubmit() {
+        var nameVal = clientNameInput ? clientNameInput.value.trim() : '';
+        var phoneVal = clientPhoneInput ? clientPhoneInput.value.trim() : '';
+
+        if (!nameVal) {
+          showFeedback('error', 'Please enter your name to book your slot.');
+          scrollToSection('book-now');
+          if (clientNameInput) clientNameInput.focus();
+          return;
+        }
+        if (!phoneVal) {
+          showFeedback('error', 'Please enter your phone or WhatsApp number to book your slot.');
+          scrollToSection('book-now');
+          if (clientPhoneInput) clientPhoneInput.focus();
+          return;
+        }
+
+        var refCode = Math.floor(1000 + Math.random() * 9000);
+        var message = buildWhatsAppMessage(refCode);
+        var whatsappUrl = 'https://wa.me/' + SELLER_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+
+        showFeedback(
+          'info',
+          'Booking #HVN-' + refCode + ' is ready! Tap below if WhatsApp did not open automatically:',
+          whatsappUrl,
+          'Open WhatsApp Now'
+        );
+
+        try {
+          var win = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+          if (!win) {
+            window.location.href = whatsappUrl;
+          }
+        } catch (err) {
+          window.location.href = whatsappUrl;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(message).catch(function () {});
+        }
+      }
+
+      /**
+       * Attaches direct event listeners to all buttons, filters, slots, inputs, and anchor links.
+       */
+      function initStorefront() {
+        try {
+          itemSelect = document.getElementById('itemSelect');
+          dateInput = document.getElementById('dateInput');
+          clientNameInput = document.getElementById('clientName');
+          clientPhoneInput = document.getElementById('clientPhone');
+          clientNotesInput = document.getElementById('clientNotes');
+          formFeedback = document.getElementById('formFeedback');
+          bookingPanel = document.getElementById('bookingForm');
+          bannerItemTitle = document.getElementById('bannerItemTitle');
+
+          sumMode = document.getElementById('sumMode');
+          sumItem = document.getElementById('sumItem');
+          sumDateTime = document.getElementById('sumDateTime');
+          sumPrice = document.getElementById('sumPrice');
+          waPreviewText = document.getElementById('waPreviewText');
+
+          // Default preferred date and minimum date to tomorrow
+          var tomorrow = new Date();
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          var yyyy = tomorrow.getFullYear();
+          var mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+          var dd = String(tomorrow.getDate()).padStart(2, '0');
+          var minDateStr = yyyy + '-' + mm + '-' + dd;
+          if (dateInput) {
+            dateInput.value = minDateStr;
+            dateInput.min = minDateStr;
+          }
+
+          // Catalog item "Book Now" buttons
+          var itemBtns = document.querySelectorAll('.book-item-btn');
+          for (var i = 0; i < itemBtns.length; i++) {
+            itemBtns[i].addEventListener('click', function (e) {
+              e.preventDefault();
+              var itemTitle = this.getAttribute('data-item') || null;
+              goToBooking(itemTitle);
+            });
+          }
+
+          // General "Book Now" trigger buttons (header, hero, mission banner)
+          var triggerBtns = document.querySelectorAll('.book-trigger-btn');
+          for (var j = 0; j < triggerBtns.length; j++) {
+            triggerBtns[j].addEventListener('click', function (e) {
+              e.preventDefault();
+              goToBooking(null);
+            });
+          }
+
+          // Category filter buttons
+          var filterBtns = document.querySelectorAll('.filter-btn');
+          for (var k = 0; k < filterBtns.length; k++) {
+            filterBtns[k].addEventListener('click', function (e) {
+              e.preventDefault();
+              var filterVal = this.getAttribute('data-filter') || 'all';
+              applyCategoryFilter(filterVal, this);
+            });
+          }
+
+          // Appointment mode buttons
+          var modeCards = document.querySelectorAll('.mode-card');
+          for (var m = 0; m < modeCards.length; m++) {
+            modeCards[m].addEventListener('click', function (e) {
+              e.preventDefault();
+              var modeVal = this.getAttribute('data-mode') || 'Self-Pickup & Inspection';
+              applyModeSelection(modeVal, this);
+            });
+          }
+
+          // Time slot buttons
+          var slotBtns = document.querySelectorAll('.slot-btn');
+          for (var s = 0; s < slotBtns.length; s++) {
+            if (slotBtns[s].disabled) continue;
+            slotBtns[s].addEventListener('click', function (e) {
+              e.preventDefault();
+              var slotVal = this.getAttribute('data-slot') || '10:30 AM';
+              applySlotSelection(slotVal, this);
+            });
+          }
+
+          // WhatsApp reservation submission button & form
+          var submitBtn = document.getElementById('submitWhatsAppBtn');
+          if (submitBtn) {
+            submitBtn.addEventListener('click', function (e) {
+              e.preventDefault();
+              handleSubmit();
+            });
+          }
+          if (bookingPanel) {
+            bookingPanel.addEventListener('submit', function (e) {
+              e.preventDefault();
+              handleSubmit();
+            });
+          }
+
+          // Live input synchronization
+          if (itemSelect) {
+            itemSelect.addEventListener('change', function () {
+              clearFeedback();
+              updateSummary();
+            });
+          }
+          if (dateInput) {
+            dateInput.addEventListener('change', function () {
+              clearFeedback();
+              updateSummary();
+            });
+          }
+          if (clientNameInput) {
+            clientNameInput.addEventListener('input', function () {
+              clearFeedback();
+              updateSummary();
+            });
+          }
+          if (clientPhoneInput) {
+            clientPhoneInput.addEventListener('input', function () {
+              clearFeedback();
+              updateSummary();
+            });
+          }
+          if (clientNotesInput) {
+            clientNotesInput.addEventListener('input', function () {
+              updateSummary();
+            });
+          }
+
+          // Smooth scroll triggers for buttons & anchor links
+          var scrollTriggers = document.querySelectorAll('[data-scroll-target], a[href^="#"]');
+          for (var a = 0; a < scrollTriggers.length; a++) {
+            scrollTriggers[a].addEventListener('click', function (e) {
+              var targetId = this.getAttribute('data-scroll-target');
+              if (!targetId) {
+                var href = this.getAttribute('href') || '';
+                if (href.charAt(0) === '#' && href.length > 1) {
+                  targetId = href.slice(1);
+                }
+              }
+              if (targetId && document.getElementById(targetId)) {
+                e.preventDefault();
+                scrollToSection(targetId);
+              }
+            });
+          }
+
+          window.HavenStore = {
+            goToBooking: goToBooking,
+            handleSubmit: handleSubmit,
+            applyCategoryFilter: applyCategoryFilter,
+            applyModeSelection: applyModeSelection,
+            applySlotSelection: applySlotSelection,
+            scrollToSection: scrollToSection
+          };
+
+          updateSummary();
+        } catch (err) {
+          if (formFeedback) {
+            showFeedback('error', 'Unable to initialize storefront controls: ' + err.message);
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initStorefront);
+      } else {
+        initStorefront();
+      }
+    })();
+  </script>
+</body>
+</html>
